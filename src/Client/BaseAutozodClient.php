@@ -5,6 +5,7 @@ namespace Hyperzod\AutozodSdkPhp\Client;
 use Exception;
 use GuzzleHttp\Client;
 use Hyperzod\AutozodSdkPhp\Enums\EnvironmentEnum;
+use Hyperzod\AutozodSdkPhp\Enums\HttpMethodEnum;
 use Hyperzod\AutozodSdkPhp\Exception\InvalidArgumentException;
 
 class BaseAutozodClient implements AutozodClientInterface
@@ -96,10 +97,12 @@ class BaseAutozodClient implements AutozodClientInterface
 
       $api = $this->getApiBase() . $path;
 
-      $response = $client->request($method, $api, [
-         'http_errors' => true,
-         'body' => json_encode($params)
-      ]);
+      // GET sends params in the query string (a GET body is dropped by some proxies); others send JSON
+      $options = $method === HttpMethodEnum::GET
+         ? ['query' => $params]
+         : ['body' => json_encode($params)];
+
+      $response = $client->request($method, $api, ['http_errors' => true] + $options);
 
       return $this->validateResponse($response);
    }
