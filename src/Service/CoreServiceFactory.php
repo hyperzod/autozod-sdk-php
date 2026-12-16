@@ -8,6 +8,7 @@ namespace Hyperzod\AutozodSdkPhp\Service;
  * @property TaskService $taskService
  * @property AutoRegisterService $autoRegisterService
  * @property AutoLoginService $autoLoginService
+ * @property McpService $mcp
  */
 class CoreServiceFactory extends AbstractServiceFactory
 {
@@ -20,6 +21,7 @@ class CoreServiceFactory extends AbstractServiceFactory
         'autoLogin' => AutoLoginService::class,
         'webhook' => WebhookService::class,
         'geocode' => GeocodeService::class,
+        'mcp' => McpService::class,
     ];
 
     protected function getServiceClass($name)

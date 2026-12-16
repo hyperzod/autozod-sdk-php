@@ -73,6 +73,22 @@ $updatedTask = $client->task->updateStatus($params);
 $notification = $client->task->sendNotification($params);
 ```
 
+### AI Tools (MCP)
+
+Autozod's read-only AI tools, in the shape of MCP's `tools/list` and `tools/call`:
+
+```php
+// { tools: [{ name, title, description, inputSchema, annotations }] }
+$tools = $client->mcp->listTools(['team_id' => $teamId]);
+
+// Run one tool; arguments follow the tool's inputSchema
+$result = $client->mcp->callTool([
+    'team_id' => $teamId,
+    'name' => 'list-autozod-tasks',
+    'arguments' => ['q' => 'john', 'page' => 1],
+]);
+```
+
 ## Error Handling
 
 The SDK provides comprehensive error handling. All API methods can throw exceptions, so it's important to wrap your calls in try-catch blocks:
